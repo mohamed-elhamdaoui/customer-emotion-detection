@@ -1,0 +1,26 @@
+# Python 3.12. Direct dependencies only; transitive ones are not locked.
+
+# Dataset acquisition and storage
+datasets==5.2.0
+huggingface_hub==2.5.0
+pyarrow==26.0.1
+
+# Data analysis and visualization
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+wordcloud==1.9.6
+
+# Modeling and evaluation
+scikit-learn==1.9.1
+tensorflow==2.21.0
+keras==3.15.1
+gensim==4.4.0
+
+# Application
+streamlit==1.67.0
+
+# Notebooks
+jupyter==1.1.1
+ipykernel==7.4.0

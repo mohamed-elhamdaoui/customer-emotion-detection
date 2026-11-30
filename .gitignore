@@ -1,0 +1,43 @@
+# Private project brief: must never be published
+PROJECT_CONTEXT.md
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Notebook, editor and OS files
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Datasets (re-create them with scripts/download_data.py)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.parquet
+
+# Models and inference artifacts
+# The policy for delivering artifacts/final/ is decided after model selection.
+artifacts/preprocessing/*
+!artifacts/preprocessing/.gitkeep
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/final/*
+!artifacts/final/.gitkeep
+*.keras
+*.h5
