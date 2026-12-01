@@ -1,0 +1,7 @@
+comparison,split,duplicate_rows,duplicate_texts,conflicting_texts
+exact,train,1,31,30
+exact,validation,0,2,2
+exact,test,0,0,0
+normalized,train,1,31,30
+normalized,validation,0,2,2
+normalized,test,0,0,0

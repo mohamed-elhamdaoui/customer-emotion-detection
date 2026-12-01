@@ -1,0 +1,7 @@
+comparison,pair,shared_texts,rows_affected_in_first,rows_affected_in_second,shared_with_conflict
+exact,train / validation,5,5,5,5
+exact,train / test,11,11,11,11
+exact,validation / test,3,3,3,3
+normalized,train / validation,5,5,5,5
+normalized,train / test,11,11,11,11
+normalized,validation / test,3,3,3,3
