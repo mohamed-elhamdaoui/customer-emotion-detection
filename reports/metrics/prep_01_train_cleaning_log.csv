@@ -1,0 +1,9 @@
+item,value
+train_rows_raw,16000.0
+removed_exact_duplicate_rows,1.0
+conflicting_texts_in_train,30.0
+removed_rows_conflicting,60.0
+removed_rows_overlap_with_validation_or_test,16.0
+train_rows_processed,15923.0
+train_rows_removed_total,77.0
+train_removed_percent,0.481
