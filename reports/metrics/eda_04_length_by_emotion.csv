@@ -1,0 +1,7 @@
+emotion,words_median,words_mean,words_max,characters_median,characters_mean,characters_max
+sadness,16.0,18.36,66,80.0,92.55,299
+joy,18.0,19.5,64,89.0,98.55,300
+love,19.0,20.7,63,94.0,104.03,299
+anger,17.0,19.23,62,85.0,96.91,298
+fear,17.0,18.84,60,85.0,96.12,296
+surprise,18.0,19.97,60,88.5,101.68,287
