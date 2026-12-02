@@ -2,7 +2,7 @@
 
 NLP and deep learning project that classifies short English customer messages into six emotions, to help a support team decide how to handle each message.
 
-> **Status:** project setup and dataset acquisition. No analysis, model, result or application is available yet. See [PROJECT_STATE.md](PROJECT_STATE.md).
+> **Status:** work in progress. Dataset acquisition and EDA (notebook 01) are done; preprocessing (notebook 02) is in progress. No model has been trained yet.
 
 ## Objectives
 
@@ -85,7 +85,7 @@ customer-emotion-detection/
 ├── data/
 │   ├── raw/                  original dataset (not committed)
 │   └── processed/            preprocessed data (not committed)
-├── notebooks/                01 to 05, placeholders for now
+├── notebooks/                01 (EDA) done, 02 in progress, 03 to 05 placeholders
 ├── scripts/
 │   ├── create_structure.sh   creates missing folders and placeholders
 │   └── download_data.py      dataset acquisition
@@ -98,7 +98,6 @@ customer-emotion-detection/
 │   ├── figures/
 │   └── metrics/
 ├── app/streamlit_app.py      placeholder for now
-├── PROJECT_STATE.md
 ├── pyproject.toml
 ├── requirements.txt
 └── README.md

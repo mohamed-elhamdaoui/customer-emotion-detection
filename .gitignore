@@ -41,3 +41,6 @@ artifacts/final/*
 !artifacts/final/.gitkeep
 *.keras
 *.h5
+
+# Personal progress file, kept only on the local machine
+PROJECT_STATE.md
