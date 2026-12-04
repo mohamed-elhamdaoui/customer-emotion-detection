@@ -1,0 +1,7 @@
+label_id,emotion,train_count,train_percent,class_weight,effective_weighted_share_percent
+0,sadness,4661,29.27,0.5694,16.67
+1,joy,5340,33.54,0.497,16.67
+2,love,1283,8.06,2.0685,16.67
+3,anger,2152,13.52,1.2332,16.67
+4,fear,1923,12.08,1.38,16.67
+5,surprise,564,3.54,4.7054,16.67
