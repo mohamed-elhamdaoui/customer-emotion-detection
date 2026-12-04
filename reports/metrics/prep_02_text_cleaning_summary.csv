@@ -1,0 +1,8 @@
+metric,before,after
+train_messages,15923,15923
+messages_modified_by_cleaning,0,5542
+empty_messages,0,0
+messages_with_http_or_href_token,198,0
+total_word_tokens,305403,309829
+distinct_words,15188,15138
+explicit_not_occurrences,1820,4376
