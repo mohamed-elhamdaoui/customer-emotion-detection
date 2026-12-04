@@ -1,0 +1,7 @@
+emotion,train_count,class_weight
+sadness,4661,0.5694
+joy,5340,0.497
+love,1283,2.0685
+anger,2152,1.2332
+fear,1923,1.38
+surprise,564,4.7054

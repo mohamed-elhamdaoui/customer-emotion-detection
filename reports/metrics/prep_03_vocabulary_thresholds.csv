@@ -1,0 +1,5 @@
+min_count,vocab_size,train_oov_percent,validation_oov_percent
+1,15173,0.0,2.73
+2,7356,2.57,4.12
+3,5219,3.98,5.13
+5,3469,5.92,6.62

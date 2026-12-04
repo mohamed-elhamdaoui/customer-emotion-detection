@@ -1,0 +1,4 @@
+split,rows,messages_changed,empty_after_cleaning,mean_words_before,mean_words_after
+train,15923,976,0,19.18,19.09
+validation,2000,145,0,18.87,18.76
+test,2000,130,0,19.15,19.05
