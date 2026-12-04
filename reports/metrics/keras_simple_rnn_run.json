@@ -1,0 +1,65 @@
+{
+  "config": {
+    "seed": 42,
+    "embedding_dim": 100,
+    "recurrent_units": 64,
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "max_epochs": 20,
+    "patience": 3
+  },
+  "training_seconds": 26.89004239998758,
+  "epochs_run": 7,
+  "validation_report": {
+    "sadness": {
+      "precision": 0.874113475177305,
+      "recall": 0.8963636363636364,
+      "f1-score": 0.8850987432675045,
+      "support": 550.0
+    },
+    "joy": {
+      "precision": 0.8466666666666667,
+      "recall": 0.9019886363636364,
+      "f1-score": 0.8734525447042641,
+      "support": 704.0
+    },
+    "love": {
+      "precision": 0.7192982456140351,
+      "recall": 0.6910112359550562,
+      "f1-score": 0.7048710601719198,
+      "support": 178.0
+    },
+    "anger": {
+      "precision": 0.8587360594795539,
+      "recall": 0.84,
+      "f1-score": 0.8492647058823529,
+      "support": 275.0
+    },
+    "fear": {
+      "precision": 0.8100558659217877,
+      "recall": 0.6839622641509434,
+      "f1-score": 0.7416879795396419,
+      "support": 212.0
+    },
+    "surprise": {
+      "precision": 0.582089552238806,
+      "recall": 0.48148148148148145,
+      "f1-score": 0.527027027027027,
+      "support": 81.0
+    },
+    "accuracy": 0.833,
+    "macro avg": {
+      "precision": 0.7818266441830257,
+      "recall": 0.7491345423857924,
+      "f1-score": 0.763567010098785,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.8299421730318944,
+      "recall": 0.833,
+      "f1-score": 0.8303283919743858,
+      "support": 2000.0
+    }
+  }
+}
