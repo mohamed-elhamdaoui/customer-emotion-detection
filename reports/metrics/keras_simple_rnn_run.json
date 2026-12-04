@@ -9,7 +9,7 @@
     "max_epochs": 20,
     "patience": 3
   },
-  "training_seconds": 26.89004239998758,
+  "training_seconds": 25.36626239999896,
   "epochs_run": 7,
   "validation_report": {
     "sadness": {
