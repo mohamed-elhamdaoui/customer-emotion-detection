@@ -1,0 +1,5 @@
+run_key,recurrent_type,class_weight,total_params,best_epoch,epochs_ran,train_seconds,val_loss,val_accuracy,val_macro_f1,val_weighted_f1
+simplernn_unweighted,SimpleRNN,none,747410,12,15,55.52,0.2522,0.914,0.8853,0.9141
+simplernn_weighted,SimpleRNN,balanced,747410,13,15,53.97,0.3051,0.908,0.8741,0.9095
+lstm_unweighted,LSTM,none,779090,7,10,64.5,0.1441,0.936,0.9053,0.9355
+lstm_weighted,LSTM,balanced,779090,9,12,81.33,0.1784,0.933,0.9117,0.9341
