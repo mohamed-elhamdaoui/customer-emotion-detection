@@ -1,5 +1,28 @@
 # Customer Emotion Detection
 
+## What is this?
+
+A company receives many customer messages (reviews, chat, e-mails, social media) and cannot read them all. This tool reads a short English message, finds its main emotion among six, and suggests how a support team could handle it. It is a **decision-support tool**: it suggests, a person decides.
+
+![Customer Emotion Detection app](docs/app_screenshot.png)
+
+| Emotion detected | Suggested action |
+|---|---|
+| Sadness | Commercial gesture and empathetic reply |
+| Joy | Loyalty offer and review request |
+| Love | Invite to the ambassador programme |
+| Anger | Priority escalation to a senior advisor |
+| Fear | Reassurance and dedicated support |
+| Surprise | Manual analysis and product feedback |
+
+**What it can do:** classify one message or a file of messages (.txt or .csv), show the model scores, and flag unclear messages for human review.
+
+**What it cannot do:** it does not replace an advisor. It was trained on Twitter messages, not real customer messages, and it can be wrong even with a high score. Important cases must be checked by a person.
+
+**Try it:** see [Run the application](#run-the-application).
+
+## Technical overview
+
 NLP and deep learning project that classifies short English customer messages into six emotions, to help a support team decide how to handle each message.
 
 > **Status:** the six configurations are trained, evaluated once on the test split, and the final model is served in a Streamlit app. Validation results are in notebooks 03, 04a, 04b and 04; test results are in notebook 05.
@@ -167,6 +190,7 @@ The app accepts one message or a `.txt` / `.csv` file (first 200 messages), show
 - Fear recall of the final model is 0.8616 on test: about one fear message in seven is missed, so human review stays necessary.
 - The largest confusions of the final model on test are joy predicted as love (52 messages) and fear predicted as surprise (19 messages).
 - The data is Twitter text, not customer-support messages (domain shift).
+- High scores are not a guarantee. In an informal check of a few sentences we wrote ourselves (not an evaluation), a worried message about a payment and a message about loving the shop were both predicted as joy with a score of 0.90, and the review flag did not appear. The review threshold does not catch confident mistakes.
 
 ## Reproducibility
 
