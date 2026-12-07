@@ -1,0 +1,50 @@
+[
+  {
+    "embedding": "Keras Embedding",
+    "recurrent": "SimpleRNN",
+    "class_weight": "balanced",
+    "file": "exp01_keras_simplernn.keras",
+    "val_macro_f1_expected": 0.7707,
+    "label": "Keras Embedding + SimpleRNN"
+  },
+  {
+    "embedding": "Keras Embedding",
+    "recurrent": "LSTM",
+    "class_weight": "none",
+    "file": "exp02_keras_lstm.keras",
+    "val_macro_f1_expected": 0.89,
+    "label": "Keras Embedding + LSTM"
+  },
+  {
+    "embedding": "Word2Vec CBOW",
+    "recurrent": "SimpleRNN",
+    "class_weight": "none",
+    "file": "w2v_cbow_simplernn_unweighted.keras",
+    "val_macro_f1_expected": 0.6763,
+    "label": "Word2Vec CBOW + SimpleRNN"
+  },
+  {
+    "embedding": "Word2Vec CBOW",
+    "recurrent": "LSTM",
+    "class_weight": "balanced",
+    "file": "w2v_cbow_lstm_weighted.keras",
+    "val_macro_f1_expected": 0.9146,
+    "label": "Word2Vec CBOW + LSTM"
+  },
+  {
+    "embedding": "Word2Vec Skip-Gram",
+    "recurrent": "SimpleRNN",
+    "class_weight": "none",
+    "file": "w2v_skipgram_simplernn_unweighted.keras",
+    "val_macro_f1_expected": 0.8853,
+    "label": "Word2Vec Skip-Gram + SimpleRNN"
+  },
+  {
+    "embedding": "Word2Vec Skip-Gram",
+    "recurrent": "LSTM",
+    "class_weight": "balanced",
+    "file": "w2v_skipgram_lstm_weighted.keras",
+    "val_macro_f1_expected": 0.9117,
+    "label": "Word2Vec Skip-Gram + LSTM"
+  }
+]

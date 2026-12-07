@@ -1,0 +1,7 @@
+label,class_weight,params,size_mb,inference_ms_per_1000,test_accuracy,test_macro_f1,test_weighted_f1
+Keras Embedding + SimpleRNN,balanced,747410,9.0,346.5,0.823,0.7545,0.824
+Keras Embedding + LSTM,none,779090,9.4,473.2,0.903,0.8512,0.9041
+Word2Vec CBOW + SimpleRNN,none,747410,24.8,329.6,0.8005,0.6251,0.7876
+Word2Vec CBOW + LSTM,balanced,779090,25.2,607.8,0.927,0.8926,0.9287
+Word2Vec Skip-Gram + SimpleRNN,none,747410,24.7,326.8,0.914,0.87,0.9147
+Word2Vec Skip-Gram + LSTM,balanced,779090,25.1,493.5,0.9285,0.8956,0.9306

@@ -2,7 +2,7 @@
 
 NLP and deep learning project that classifies short English customer messages into six emotions, to help a support team decide how to handle each message.
 
-> **Status:** work in progress. Dataset acquisition and EDA (notebook 01) are done; preprocessing (notebook 02) is in progress. No model has been trained yet.
+> **Status:** the six configurations are trained, evaluated once on the test split, and the final model is served in a Streamlit app. Validation results are in notebooks 03, 04a, 04b and 04; test results are in notebook 05.
 
 ## Objectives
 
@@ -85,19 +85,20 @@ customer-emotion-detection/
 ├── data/
 │   ├── raw/                  original dataset (not committed)
 │   └── processed/            preprocessed data (not committed)
-├── notebooks/                01 (EDA) done, 02 in progress, 03 to 05 placeholders
+├── notebooks/                01, 02, 03, 03a, 04a, 04b, 04, 05
 ├── scripts/
 │   ├── create_structure.sh   creates missing folders and placeholders
 │   └── download_data.py      dataset acquisition
 ├── src/emotion_detection/    reusable code (preprocessing, models, inference)
 ├── artifacts/
 │   ├── preprocessing/        tokenizer, label mapping, configuration
-│   ├── models/               trained experiment models
-│   └── final/                self-contained inference bundle
+│   ├── models/               trained experiment models (not committed)
+│   └── final/                reserved, currently unused
+├── models/final/             final model used by the app (tracked, 25 MB)
 ├── reports/
 │   ├── figures/
 │   └── metrics/
-├── app/streamlit_app.py      placeholder for now
+├── app/streamlit_app.py      Streamlit application
 ├── pyproject.toml
 ├── requirements.txt
 └── README.md
@@ -109,12 +110,12 @@ The structure is already in the repository. `bash scripts/create_structure.sh` (
 
 1. `01_data_loading_eda`: data audit (missing values, duplicates, conflicting labels, overlap between splits) and EDA.
 2. `02_preprocessing_sequences`: text cleaning that keeps negations, tokenization, padding, class imbalance strategy.
-3. `03_keras_embedding`: first two models.
-4. `04_word2vec_experiments`: Word2Vec training and four models.
-5. `05_evaluation_comparison`: common evaluation and model selection.
-6. Streamlit application.
+3. `03_keras_embedding`: Keras Embedding with SimpleRNN and LSTM (`03a` is an early SimpleRNN baseline kept as a record).
+4. `04a_word2vec_cbow` and `04b_word2vec_skipgram`: Word2Vec training and four models; `04_word2vec_experiments` compares CBOW and Skip-Gram on validation.
+5. `05_evaluation_comparison`: the six frozen configurations evaluated once on test, and the final model choice.
+6. Streamlit application (`app/streamlit_app.py`) using `src/emotion_detection/inference.py`.
 
-## Planned experiments
+## Experiments and test results
 
 | # | Embedding | Recurrent layer |
 |---|---|---|
@@ -125,7 +126,47 @@ The structure is already in the repository. `bash scripts/create_structure.sh` (
 | 5 | Word2Vec Skip-Gram (fine-tuned) | SimpleRNN |
 | 6 | Word2Vec Skip-Gram (fine-tuned) | LSTM |
 
+For each configuration, the variant (with or without balanced class weights) was chosen on validation macro-F1, then the test split was used once. Test results (`reports/metrics/final_test_summary.csv`):
+
+| Configuration | Class weights | Test accuracy | Test macro-F1 |
+|---|---|---|---|
+| **Skip-Gram + LSTM (final model)** | balanced | 0.9285 | 0.8956 |
+| CBOW + LSTM | balanced | 0.9270 | 0.8926 |
+| Skip-Gram + SimpleRNN | none | 0.9140 | 0.8700 |
+| Keras Embedding + LSTM | none | 0.9030 | 0.8512 |
+| Keras Embedding + SimpleRNN | balanced | 0.8230 | 0.7545 |
+| CBOW + SimpleRNN | none | 0.8005 | 0.6251 |
+
+The final model is Word2Vec Skip-Gram + LSTM. Its gap with CBOW + LSTM (0.003 macro-F1) is within the noise of a single seed; it was chosen on the recall of the critical classes (fear, surprise), as explained in notebook 05. The CBOW + SimpleRNN runs reached the 15-epoch cap without converging, so their low score does not show that CBOW is a weak embedding.
+
 Metrics: accuracy, per-class precision, recall and F1, Macro-F1, Weighted-F1 and confusion matrices.
+
+## Run the application
+
+The final model (`models/final/`) and the preprocessing files (`artifacts/preprocessing/`) are tracked in Git, so the app runs after installation without retraining:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+The app accepts one message or a `.txt` / `.csv` file (first 200 messages), shows the model scores, a suggested business action, and flags low-confidence or unknown-word messages for human review. The review threshold (0.60) is a configurable display setting and was not tuned on validation. It is a decision-support tool, not an automatic decision maker.
+
+## Result files in `reports/`
+
+| Files | Source |
+|---|---|
+| `metrics/emb_*` | notebook 03 (Keras Embedding, validation) |
+| `metrics/w2v_cbow_*` and `figures/w2v_cbow_*` | notebook 04a |
+| `metrics/w2v_skipgram_*` and `figures/w2v_skipgram_*` | notebook 04b |
+| `metrics/w2v_comparison_val.csv` | notebook 04 |
+| `metrics/final_*` and `figures/final_test_confusions.png` | notebook 05 (test) |
+
+## Limits
+
+- One seed per configuration; differences below about 0.01 macro-F1 are not conclusive.
+- Fear recall of the final model is 0.8616 on test: about one fear message in seven is missed, so human review stays necessary.
+- The largest confusions of the final model on test are joy predicted as love (52 messages) and fear predicted as surprise (19 messages).
+- The data is Twitter text, not customer-support messages (domain shift).
 
 ## Reproducibility
 

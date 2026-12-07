@@ -35,12 +35,18 @@ data/processed/*
 # The policy for delivering artifacts/final/ is decided after model selection.
 artifacts/preprocessing/*
 !artifacts/preprocessing/.gitkeep
+!artifacts/preprocessing/tokenizer.json
+!artifacts/preprocessing/label_mapping.json
+!artifacts/preprocessing/class_weights.json
+!artifacts/preprocessing/preprocessing_config.json
 artifacts/models/*
 !artifacts/models/.gitkeep
 artifacts/final/*
 !artifacts/final/.gitkeep
 *.keras
 *.h5
+# Final deliverable model (the only model tracked by Git)
+!models/final/w2v_skipgram_lstm_weighted.keras
 
 # Personal progress file, kept only on the local machine
 PROJECT_STATE.md
