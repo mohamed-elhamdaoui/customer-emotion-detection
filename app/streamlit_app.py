@@ -50,9 +50,13 @@ def show_result(result):
         )
     st.subheader(f"Predicted emotion: {result['emotion']}")
     st.write(f"Model score: {result['confidence']:.1%}")
-    st.write(f"Suggested business action: **{result['action']}**")
+    action_text = f"Suggested business action: **{result['action']}**"
+    if result["emotion"] in ("anger", "fear"):
+        st.error(action_text)
+    else:
+        st.success(action_text)
     st.caption(f"Unknown-word share: {result['oov_share']:.0%}. Review threshold: {REVIEW_THRESHOLD:.0%} (configurable, not tuned).")
-    st.bar_chart(pd.Series(result["probabilities"], name="score"))
+    st.bar_chart(pd.Series(result["probabilities"], name="score").sort_values(ascending=False))
 
 
 def read_file(uploaded):
@@ -83,7 +87,20 @@ def read_file(uploaded):
 tab_single, tab_file = st.tabs(["One message", "File (.txt / .csv)"])
 
 with tab_single:
-    message = st.text_area("Customer message (English)", height=120)
+    EXAMPLES = {
+        "Joy": "i feel so happy and grateful today",
+        "Anger": "i am not happy with my order and i am furious",
+        "Fear": "i am worried that my payment was not received",
+        "Sadness": "i feel disappointed and sad about this delay",
+        "Love": "i love this shop and i feel so close to the team",
+        "Surprise": "i am amazed that the parcel arrived so early",
+    }
+    st.caption("Examples (written for this demo, not taken from the dataset):")
+    columns = st.columns(len(EXAMPLES))
+    for column, (label, example) in zip(columns, EXAMPLES.items()):
+        if column.button(label, key="ex_" + label):
+            st.session_state["message"] = example
+    message = st.text_area("Customer message (English)", height=120, key="message")
     if st.button("Predict", key="single"):
         try:
             show_result(predict_message(message, assets))
@@ -107,6 +124,10 @@ with tab_file:
                 except InferenceError as error:
                     rows.append({"message": text, "emotion": "n/a", "score": None, "needs_review": True, "action": str(error)})
             table = pd.DataFrame(rows)
+            valid = table[table["emotion"] != "n/a"]
+            st.write(f"Processed {len(table)} messages; {int(table['needs_review'].sum())} need human review.")
+            if len(valid):
+                st.bar_chart(valid["emotion"].value_counts())
             st.dataframe(table, use_container_width=True)
             st.download_button("Download results (CSV)", table.to_csv(index=False).encode("utf-8"),
                                "predictions.csv", "text/csv")
